@@ -80,3 +80,4 @@ khatashop_desktop/
   - bills deleted on the server are removed here; a device signed out on the server is noticed.
 - Use a separate data folder for testing: set `KHATASHOP_DESKTOP_HOME`.
 "# khatashop_desktopApp" 
+# khatashop_desktopApp
