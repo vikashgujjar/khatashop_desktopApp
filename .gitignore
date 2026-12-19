@@ -1,0 +1,7 @@
+.venv/
+build/
+dist/
+__pycache__/
+*.spec
+sync_server/sync_config.json
+sync_server/logs/

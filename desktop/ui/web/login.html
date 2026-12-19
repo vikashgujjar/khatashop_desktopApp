@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sign in · Kailash Parvatam</title>
+  <link rel="icon" type="image/png" href="/static/img/favicon.png?v={{VER}}">
+  <link rel="stylesheet" href="/static/css/fonts.css?v={{VER}}">
+  <link rel="stylesheet" href="/static/css/app.css?v={{VER}}">
+  
+</head>
+<body class="auth-page">
+<script>
+  /* Apply remembered layout choices before the page paints (no flicker). */
+  try {
+    if (localStorage.getItem("ks_sidebar") === "collapsed") document.body.classList.add("sidebar-collapsed");
+    if (localStorage.getItem("ks_cats") === "hidden") document.body.classList.add("cats-hidden");
+  } catch (e) { /* storage unavailable: use defaults */ }
+</script>
+<div class="accent-bar" aria-hidden="true"></div>
+
+<div class="auth-wrap">
+  <section class="auth-brand">
+    <div class="auth-logo-plate">
+      <img src="{{LOGO}}" alt="Kailash Parvatam - Chaats || Dining" class="auth-logo">
+    </div>
+    <h2>Billing &amp; menu, made simple</h2>
+    <p>Create bills in seconds, keep the menu up to date and see how the day is going, all in one place.</p>
+    <ul class="auth-points">
+      <li><svg class="icon " width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h14v18l-3-2-2 2-2-2-2 2-2-2-3 2z"/><path d="M9 8h6M9 12h6M9 16h3"/></svg> Fast counter billing with GST</li>
+      <li><svg class="icon " width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg> Menu, categories and PDF menu</li>
+      <li><svg class="icon " width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg> Live sales dashboard</li>
+    </ul>
+  </section>
+  <section class="auth-side">
+    <div class="auth-card">
+      <img class="auth-emblem" src="/static/img/kp-emblem.png?v={{VER}}" alt="">
+      <h1>Welcome back</h1>
+      <p class="muted">{{SUBTITLE}}</p>{{NOTE}}
+      
+  
+
+      {{ERROR_BLOCK}}
+      <form method="post" action="/login" novalidate class="form-stack" data-busy-on-submit>
+        <input type="hidden" name="_csrf" value="{{KEY}}">{{EXTRA_FIELDS}}
+        <label class="field">
+          <span>Email</span>
+          <input type="email" name="email" value="{{EMAIL}}" autocomplete="username" required autofocus>
+        </label>
+        <label class="field">
+          <span>Password</span>
+          <input type="password" name="password" autocomplete="current-password" required>
+        </label>
+        <button class="btn btn-primary btn-lg btn-block" type="submit">Sign in</button>
+      </form>
+    </div>
+  </section>
+</div>
+
+<div class="toast-stack" id="toasts" aria-live="polite"></div>
+<script src="/static/js/app.js?v={{VER}}"></script>
+
+</body>
+</html>

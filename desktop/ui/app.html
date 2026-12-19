@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="ks-key" content="__KS_KEY__">
+  <title>KhataShop Desktop</title>
+  <link rel="icon" type="image/png" href="/ui/favicon.png">
+  <link rel="stylesheet" href="/static/css/fonts.css">
+  <link rel="stylesheet" href="/ui/app.css">
+</head>
+<body>
+  <header class="topbar no-print">
+    <div class="brand">
+      <img src="/ui/favicon.png" alt="">
+      <div>
+        <strong id="company-name">KhataShop</strong>
+        <small id="user-name"></small>
+      </div>
+    </div>
+    <nav class="tabs" id="tabs">
+      <a href="/pos" data-view="pos" id="tab-pos">Billing</a>
+      <a href="#bills" data-view="bills">Bills</a>
+      <a href="#reports" data-view="reports">Reports</a>
+      <a href="#sync" data-view="sync">Sync &amp; Settings</a>
+      <a href="#printers" data-view="printers">Printers</a>
+    </nav>
+    <div class="top-right">
+      <span class="pill" id="status-pill">Checking…</span>
+      <button class="btn btn-sun" id="open-online" type="button" hidden>Open full web app</button>
+      <button class="btn btn-ghost" id="sign-out-user" type="button">Sign out</button>
+    </div>
+  </header>
+
+  <div class="banner no-print" id="banner" hidden></div>
+
+  <main>
+    <!-- ============================================================ bills -->
+    <section class="view" id="view-bills" hidden>
+      <div class="card">
+        <div class="filters" id="bills-filters">
+          <div class="range" data-range="bills"></div>
+          <input type="search" id="bills-q" placeholder="Bill no, customer, mobile, item">
+          <select id="bills-status">
+            <option value="">All bills</option>
+            <option value="pending">Not on server yet</option>
+            <option value="offline">Made on this computer</option>
+          </select>
+          <button class="btn btn-ghost" type="button" id="bills-export">Export (Excel CSV)</button>
+        </div>
+        <p class="muted small" id="bills-count"></p>
+        <div class="table-wrap">
+          <table class="table">
+            <thead><tr><th>Bill No</th><th>Date</th><th>Customer</th><th>Order</th><th>Payment</th><th class="num">Total</th><th>Status</th></tr></thead>
+            <tbody id="bills-body"></tbody>
+          </table>
+        </div>
+        <div class="pager" id="bills-pager"></div>
+      </div>
+    </section>
+
+    <!-- ========================================================== reports -->
+    <section class="view" id="view-reports" hidden>
+      <div class="card no-print">
+        <div class="filters">
+          <div class="range" data-range="reports"></div>
+          <button class="btn btn-ghost" type="button" id="report-print">Print report</button>
+          <button class="btn btn-ghost" type="button" id="report-export">Export bills (Excel CSV)</button>
+        </div>
+        <p class="muted small" id="report-note"></p>
+      </div>
+      <div id="report-body" class="report"></div>
+    </section>
+
+    <!-- ============================================================= sync -->
+    <section class="view" id="view-sync" hidden>
+      <div class="sync-grid">
+        <div class="card">
+          <h2>Connection</h2>
+          <dl class="kv" id="sync-info"></dl>
+          <div class="actions">
+            <button class="btn btn-primary" type="button" id="sync-now">Sync now</button>
+          </div>
+          <p class="form-error" id="sync-error" hidden></p>
+        </div>
+        <div class="card">
+          <h2>How it works</h2>
+          <ul class="help">
+            <li><strong>Sign in:</strong> online, your email and password are checked by the server and the web app
+              opens already signed in. Offline, they are checked on this computer. This works for staff who have
+              signed in here online before (within the last 30 days).</li>
+            <li><strong>Internet on:</strong> the full web app. Everything goes straight to the server.</li>
+            <li><strong>Internet off:</strong> the window switches to <em>Billing</em>, the same Generate Bill screen.
+              Bills are saved here with a temporary number such as <code>OFF-0001</code>.</li>
+            <li><strong>Internet back:</strong> offline bills are sent automatically and get their real bill number.</li>
+          </ul>
+          <div class="actions">
+            <button class="btn btn-ghost danger" type="button" id="disconnect">Disconnect this computer</button>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- ========================================================= printers -->
+    <section class="view" id="view-printers" hidden>
+      <div class="card printers-card">
+        <h2>Printing</h2>
+        <p class="muted small" id="printers-note"></p>
+        <p>Bills and KOTs print directly on the printers ticked below, with the settings chosen here: the print
+          window is never shown. If no printer is ticked for bills (or KOTs), they go to the Windows default printer.</p>
+        <div class="table-wrap">
+          <table class="table plain">
+            <thead><tr><th>Printer</th><th>Bills</th><th>KOT</th><th>Copies</th><th>Roll width</th><th>Text size</th><th>Layout</th><th>Color</th><th></th></tr></thead>
+            <tbody id="printers-body"></tbody>
+          </table>
+        </div>
+        <p class="muted small">A bill or KOT prints on <strong>every</strong> printer ticked for it, at the same time.
+          Tick <strong>KOT</strong> on the kitchen printer and <strong>Bills</strong> on the counter printer: when an order
+          needs both (Print Bill with new items), the KOT and the bill print together, each on its own printer.
+          This applies to the web app and to offline billing.</p>
+        <p class="muted small">Open this page any time with <strong>F9</strong>, or <strong>Printers</strong> at the bottom of the web app's menu.</p>
+        <p class="muted small"><strong>Roll width</strong>: the width of the paper roll (most counter printers are 80 mm,
+          small ones 58 mm). The bill or KOT is fitted to it and cut to its own length, so no blank paper is fed.
+          Use <strong>Large</strong> text for a kitchen printer.</p>
+        <p class="form-error" id="printers-error" hidden></p>
+        <div class="actions">
+          <button class="btn btn-primary" type="button" id="printers-save">Save printer settings</button>
+          <button class="btn btn-ghost" type="button" id="printers-reload">Refresh printer list</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ================================================== receipt dialog -->
+  <div class="modal no-print" id="receipt-modal" hidden>
+    <div class="modal-box">
+      <div class="modal-head">
+        <strong id="receipt-title">Bill</strong>
+        <button class="btn btn-ghost" type="button" data-close>Close</button>
+      </div>
+      <iframe class="modal-frame" id="receipt-frame" title="Bill"></iframe>
+      <div class="modal-foot">
+        <span class="form-error" id="receipt-error" hidden></span>
+        <button class="btn btn-ghost" type="button" id="receipt-retry" hidden>Send to server again</button>
+        <button class="btn btn-primary" type="button" id="receipt-print">Print</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="print-area" class="print-only"></div>
+  <div class="toast" id="toast" hidden></div>
+
+  <script src="/ui/app.js"></script>
+</body>
+</html>
